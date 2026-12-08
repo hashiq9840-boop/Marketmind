@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMind | Stock Prediction & Sentiment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>MarketMind<small>MARKET INTELLIGENCE</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#prediction"><span>⌁</span> Price prediction</a>
+      <a class="nav-item" href="#sentiment"><span>◉</span> Sentiment analysis</a>
+      <a class="nav-item" href="#news"><span>▤</span> Market news</a>
+      <div class="sidebar-bottom"><div class="side-note"><span class="live-dot"></span> Analysis workspace<small>Educational research tool</small></div><button id="themeToggle" class="theme-toggle">☼ <span>Switch theme</span></button></div>
+    </aside>
+    <main class="main" id="overview">
+      <header class="topbar"><div><div class="eyebrow">MARKET OVERVIEW / ANALYTICS</div><h1>Stock intelligence</h1><p>Explore price trends and understand market sentiment.</p></div><div class="top-right"><span class="today" id="todayLabel"></span><div class="avatar">MM</div></div></header>
+      <section class="search-panel">
+        <div class="search-copy"><div class="eyebrow">ANALYZE A COMPANY</div><h2>What market are you watching?</h2><p>Enter a ticker symbol to generate a model forecast and headline sentiment summary.</p></div>
+        <form id="searchForm" class="search-controls"><label for="tickerInput">STOCK SYMBOL</label><div class="search-row"><input id="tickerInput" value="AAPL" maxlength="12" placeholder="e.g. AAPL" autocomplete="off"><select id="periodSelect"><option value="3mo">3 months</option><option value="6mo" selected>6 months</option><option value="1y">1 year</option><option value="2y">2 years</option><option value="5y">5 years</option></select><button type="submit" id="analyzeBtn">Analyze <span>↗</span></button></div><div class="quick-tickers"><span>POPULAR</span><button type="button" data-ticker="AAPL">AAPL</button><button type="button" data-ticker="MSFT">MSFT</button><button type="button" data-ticker="GOOGL">GOOGL</button><button type="button" data-ticker="NVDA">NVDA</button><button type="button" data-ticker="TSLA">TSLA</button></div></form>
+      </section>
+      <div id="status" class="status" role="status">Loading market analysis…</div>
+      <section class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2 id="companyTitle">AAPL overview</h2></div><span class="source-label" id="sourceLabel">Data source pending</span></section>
+      <section class="metric-grid">
+        <article class="metric-card"><div class="metric-top"><span>Latest close</span><span class="metric-icon">$</span></div><strong id="latestPrice">—</strong><small id="dailyChange">Daily change —</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Next-day estimate</span><span class="metric-icon violet">↗</span></div><strong id="predictedPrice">—</strong><small id="predictedChange">Model estimate</small></article>
+        <article class="metric-card"><div class="metric-top"><span>News sentiment</span><span class="metric-icon amber">◉</span></div><strong id="overallSentiment">—</strong><small id="sentimentScore">Average headline score</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Directional accuracy</span><span class="metric-icon green">◎</span></div><strong id="accuracy">—</strong><small>Held-out test period</small></article>
+      </section>
+      <section class="content-grid" id="prediction">
+        <article class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">PRICE HISTORY</div><h3>Historical closing price</h3><p>Daily closing prices and the latest model estimate.</p></div><span class="legend"><i></i> Close price</span></div><div class="chart-wrap"><canvas id="priceChart"></canvas></div><div class="chart-foot"><span id="chartDateRange">—</span><span>Price • provider currency</span></div></article>
+        <article class="panel prediction-panel"><div class="eyebrow">MACHINE LEARNING</div><h3>Next trading day</h3><p class="muted">Random Forest regression estimate</p><div class="prediction-number" id="predictionBig">—</div><div class="prediction-change" id="predictionBadge">Waiting for data</div><div class="divider"></div><div class="mini-row"><span>Mean absolute error</span><strong id="maeValue">—</strong></div><div class="mini-row"><span>Root mean squared error</span><strong id="rmseValue">—</strong></div><div class="model-note">Model uses lagged returns, moving averages, volatility and volume changes. Estimates are uncertain and not financial advice.</div></article>
+      </section>
+      <section class="panel sentiment-panel" id="sentiment"><div class="panel-head"><div><div class="eyebrow">NATURAL LANGUAGE PROCESSING</div><h3>News sentiment breakdown</h3><p>VADER scores each headline as positive, neutral or negative.</p></div><span class="source-label" id="newsSource">News source pending</span></div><div class="sentiment-content"><div class="sentiment-bars"><div class="sentiment-stat"><div class="stat-line"><span><i class="dot positive"></i> Positive</span><strong id="positivePct">0%</strong></div><div class="track"><i id="positiveBar" class="bar positive-bar"></i></div></div><div class="sentiment-stat"><div class="stat-line"><span><i class="dot neutral"></i> Neutral</span><strong id="neutralPct">0%</strong></div><div class="track"><i id="neutralBar" class="bar neutral-bar"></i></div></div><div class="sentiment-stat"><div class="stat-line"><span><i class="dot negative"></i> Negative</span><strong id="negativePct">0%</strong></div><div class="track"><i id="negativeBar" class="bar negative-bar"></i></div></div></div><div class="sentiment-score"><div class="score-ring" id="scoreRing"><div><strong id="averageScore">0.00</strong><small>COMPOUND SCORE</small></div></div><p>Overall tone: <strong id="overallTone">—</strong></p><small>Scores range from -1 (negative) to +1 (positive).</small></div></div></section>
+      <section class="panel news-panel" id="news"><div class="panel-head"><div><div class="eyebrow">HEADLINE MONITOR</div><h3>Latest related headlines</h3><p>Each headline includes its sentiment classification.</p></div><span class="news-count" id="newsCount">0 headlines</span></div><div id="newsList" class="news-list"><div class="empty-state">Headlines will appear after analysis.</div></div></section>
+      <footer><span>MarketMind · Stock prediction & sentiment analysis</span><span>For learning and research only · Not investment advice</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
